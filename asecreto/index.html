@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Amigo invisible de la familia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Figtree:wght@400;500;600;700&family=Gloock&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Noche de invierno con un sobre de papel y lacre rojo. Una sola columna centrada. */
+  --night: #0E1F2B;
+  --night-2: #17313F;
+  --paper: #F6EFE2;
+  --paper-2: #EADFCB;
+  --ink: #1B2A33;
+  --ink-soft: #55646C;
+  --wax: #B3262E;
+  --wax-dark: #8A1820;
+  --gold: #E3B866;
+  --pine: #2F6B52;
+  --frost: #A9BBC4;
+  --line: #D9CCB4;
+  --display: "Gloock", Georgia, "Times New Roman", serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(120% 80% at 50% 0%, var(--night-2) 0%, var(--night) 62%) fixed var(--night);
+  color: #EEF3F5;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+#nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+#app {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 560px; margin: 0 auto;
+  padding: clamp(28px, 7vh, 64px) 18px 40px;
+  display: flex; flex-direction: column; gap: 22px;
+  min-height: 100vh; min-height: 100dvh;
+}
+#app.ancho { max-width: 780px; }
+.pie { margin-top: auto; padding-top: 18px; text-align: center; font-size: 13px; color: var(--frost); }
+.pie button { background: none; border: 0; color: var(--frost); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px; }
+.pie button:hover { color: #fff; }
+
+.ceja { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 0; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(38px, 10vw, 58px); line-height: 1.02; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.entrada { color: #D5DFE4; font-size: 17px; max-width: 46ch; }
+.cabecera { display: flex; flex-direction: column; gap: 12px; }
+.centro { text-align: center; align-items: center; }
+
+.papel {
+  background: var(--paper); color: var(--ink);
+  border-radius: 16px; padding: clamp(18px, 5vw, 28px);
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  display: flex; flex-direction: column; gap: 16px;
+}
+.papel .ceja { color: var(--wax); }
+.papel .suave { color: var(--ink-soft); font-size: 14px; }
+
+label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
+input[type=text], input[type=password] {
+  width: 100%; height: 48px; padding: 0 14px;
+  border: 1.5px solid var(--line); border-radius: 10px;
+  background: #fff; color: var(--ink); color-scheme: light;
+  font: 500 16px var(--body);
+}
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 20px; border-radius: 10px; border: 1.5px solid transparent;
+  font: 700 15px var(--body); cursor: pointer; text-decoration: none;
+  transition: transform .08s ease, background .15s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: .55; cursor: default; }
+.btn.rojo { background: var(--wax); color: #fff; }
+.btn.rojo:hover:not([disabled]) { background: var(--wax-dark); }
+.btn.verde { background: var(--pine); color: #fff; }
+.btn.verde:hover:not([disabled]) { background: #24543F; }
+.btn.linea { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.linea:hover:not([disabled]) { background: var(--paper-2); }
+.btn.claro { background: transparent; color: #EEF3F5; border-color: rgba(255,255,255,.3); }
+.btn.claro:hover { background: rgba(255,255,255,.08); }
+.btn.mini { min-height: 38px; padding: 0 12px; font-size: 13px; font-weight: 600; }
+.btn.peligro { color: var(--wax); }
+.fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.fila > .crece { flex: 1 1 180px; min-width: 0; }
+
+.aviso { border-radius: 10px; padding: 12px 14px; font-size: 14px; background: #FBE3DD; color: #7A1A20; border: 1px solid #F0BDB3; }
+.aviso.noche { background: rgba(227,184,102,.12); color: #F3DDB0; border-color: rgba(227,184,102,.35); }
+
+/* Sobre */
+.escena { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 6px 0; }
+.sobre {
+  position: relative; width: min(320px, 82vw); aspect-ratio: 3 / 2;
+  background: var(--paper); border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.45); perspective: 900px;
+}
+.sobre::before { content: ""; position: absolute; inset: 0; border-radius: 10px; background: var(--paper-2); clip-path: polygon(0 100%, 50% 46%, 100% 100%); }
+.sobre::after { content: ""; position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(90deg, rgba(27,42,51,.07), transparent 22%, transparent 78%, rgba(27,42,51,.07)); }
+.solapa { position: absolute; left: 0; right: 0; top: 0; height: 60%; background: #EFE5D2; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; transition: transform .7s cubic-bezier(.5,.1,.2,1); z-index: 2; border-radius: 10px 10px 0 0; filter: drop-shadow(0 2px 2px rgba(27,42,51,.18)); }
+.lacre {
+  position: absolute; left: 50%; top: 56%; width: 68px; height: 68px; transform: translate(-50%, -50%); z-index: 3;
+  border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 34% 28%, #DB5158, var(--wax) 55%, var(--wax-dark));
+  box-shadow: 0 4px 10px rgba(80,10,14,.45), inset 0 0 0 5px rgba(255,255,255,.08);
+  transition: opacity .3s ease, transform .4s ease;
+}
+.lacre svg { width: 34px; height: 34px; stroke: #F6D9A8; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.sobre.abierto .solapa { transform: rotateX(178deg); }
+.sobre.abierto .lacre { opacity: 0; transform: translate(-50%, -50%) scale(1.3); }
+.destinatario { font-family: var(--display); font-size: clamp(30px, 8vw, 42px); line-height: 1.05; text-align: center; overflow-wrap: anywhere; }
+
+/* Carta con el resultado */
+.carta { text-align: center; align-items: center; gap: 10px; padding-top: clamp(26px, 7vw, 40px); padding-bottom: clamp(22px, 6vw, 32px); border-top: 6px solid var(--wax); }
+.carta .nombre { font-family: var(--display); font-size: clamp(44px, 13vw, 76px); line-height: 1; color: var(--wax); overflow-wrap: anywhere; margin: 6px 0 10px; animation: aparecer .7s ease both; }
+@keyframes aparecer { from { transform: translateY(10px) scale(.96); } to { transform: none; } }
+.datos { width: 100%; border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.datos div { display: flex; flex-direction: column; gap: 2px; }
+.datos dt, .datos .dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.datos .dd { font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+.nota { font-size: 15px; color: var(--ink); font-style: italic; }
+
+.girando { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255,255,255,.22); border-top-color: var(--gold); animation: giro 1s linear infinite; }
+@keyframes giro { to { transform: rotate(360deg); } }
+
+/* Panel del organizador */
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.estado { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--frost); }
+.estado i { width: 9px; height: 9px; border-radius: 50%; background: #6FCB92; }
+.estado.guardando i { background: var(--gold); }
+.estado.error i { background: #E5636A; }
+.lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.lista > li { padding: 14px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.lista > li:first-child { border-top: 0; padding-top: 0; }
+.persona { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.persona .quien { flex: 1 1 150px; min-width: 0; font-weight: 700; font-size: 17px; overflow-wrap: anywhere; }
+.pastilla { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--paper-2); color: var(--ink-soft); white-space: nowrap; }
+.pastilla.ok { background: #D7EBDD; color: #1F5A3C; }
+.pastilla.oro { background: #F6E3B8; color: #6B4A0E; }
+.nombres { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.tarjeta { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 84px; padding: 14px 14px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-family: var(--body); text-align: left; cursor: pointer; transition: transform .08s ease, border-color .15s ease, box-shadow .15s ease; }
+.tarjeta:hover:not([disabled]) { border-color: var(--wax); box-shadow: 0 6px 16px rgba(27,42,51,.12); }
+.tarjeta:active:not([disabled]) { transform: translateY(1px); }
+.tarjeta[disabled] { cursor: default; background: transparent; color: var(--ink-soft); }
+.tarjeta .tn { font-weight: 700; font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; padding-right: 22px; }
+.tarjeta .te { font-size: 12px; font-weight: 600; color: var(--wax); margin-top: auto; }
+.tarjeta[disabled] .te { color: var(--ink-soft); }
+.sello { position: absolute; right: 12px; top: 12px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #DB5158, var(--wax) 60%, var(--wax-dark)); }
+.sello.roto { background: none; border: 2px dashed var(--line); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 12px; font: 600 13px var(--body); cursor: pointer; }
+.chip[aria-pressed=true] { background: var(--wax); border-color: var(--wax); color: #fff; text-decoration: line-through; }
+.pares { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px 12px; align-items: baseline; font-size: 16px; }
+.pares .de { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.pares .a { font-weight: 700; color: var(--wax); overflow-wrap: anywhere; }
+.pares .fl { color: var(--ink-soft); }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+
+/* Diálogo y avisos flotantes */
+.velo { position: fixed; inset: 0; z-index: 20; background: rgba(8,18,26,.72); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.velo .papel { width: 100%; max-width: 440px; }
+#tostada { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 30; background: #fff; color: var(--ink); padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.35); max-width: calc(100% - 32px); }
+.regla { margin: 0; padding: 12px 14px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font: 500 13px/1.5 var(--mono); overflow-x: auto; }
+#tostada[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .solapa, .lacre, .btn { transition: none; }
+  .carta .nombre, .girando { animation: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<main id="app"></main>
+<div id="tostada" role="status" hidden></div>
+
+<script>
+(function () {
+'use strict';
+
+/* ───────── Configuración ───────── */
+// Mismo proyecto de Firebase, colección propia. No comparte nada con otras webs del proyecto.
+var FB = { projectId: 'sorteo-4df93', apiKey: 'AIzaSyA8Y6iqMJhYeq3S_praZcnDoah6M62Ux1o' };
+var DOC = 'https://firestore.googleapis.com/v1/projects/' + FB.projectId + '/databases/(default)/documents/amigoInvisible/navidad-2026';
+// Huella de la clave del organizador. La contraseña no está escrita en esta página.
+var ADMIN_HUELLA = '2d83f7a2560bd63b4c2fc1d76da1d7d9435edf78ef5179f291354e27f7a0d872';
+var LS = 'amigo-invisible-2026-mi-sobre';
+
+var app = document.getElementById('app');
+
+/* ───────── Utilidades de página ───────── */
+function h(tag, attrs) {
+  var el = document.createElement(tag), k;
+  for (k in (attrs || {})) {
+    var v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  var kids = Array.prototype.slice.call(arguments, 2);
+  (function add(list) {
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      if (c == null || c === false) continue;
+      if (Array.isArray(c)) { add(c); continue; }
+      el.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
+    }
+  })(kids);
+  return el;
+}
+function pintar(ancho) {
+  app.className = ancho ? 'ancho' : '';
+  app.replaceChildren.apply(app, Array.prototype.slice.call(arguments, 1).filter(Boolean));
+  window.scrollTo(0, 0);
+}
+var tostadaT;
+function tostada(txt) {
+  var t = document.getElementById('tostada');
+  t.textContent = txt; t.hidden = false;
+  clearTimeout(tostadaT); tostadaT = setTimeout(function () { t.hidden = true; }, 2600);
+}
+function dialogo(titulo, texto, okTxt, opciones) {
+  opciones = opciones || {};
+  return new Promise(function (res) {
+    function cerrar(v) { velo.remove(); res(v); }
+    var ok = h('button', { class: 'btn ' + (opciones.clase || 'rojo'), type: 'button', onclick: function () { cerrar(true); } }, okTxt || 'Aceptar');
+    var velo = h('div', { class: 'velo', role: 'dialog', 'aria-modal': 'true', 'aria-label': titulo },
+      h('div', { class: 'papel' },
+        h('h2', null, titulo),
+        texto ? h('p', { class: 'suave' }, texto) : null,
+        opciones.extra || null,
+        h('div', { class: 'fila' }, ok,
+          opciones.soloOk ? null : h('button', { class: 'btn linea', type: 'button', onclick: function () { cerrar(false); } }, 'Cancelar'))));
+    document.body.appendChild(velo);
+    ok.focus();
+  });
+}
+function guardaBloqueo(o) { try { if (o) localStorage.setItem(LS, JSON.stringify(o)); else localStorage.removeItem(LS); } catch (e) {} }
+function leeBloqueo() { try { var o = JSON.parse(localStorage.getItem(LS) || 'null'); return o && o.id && o.k ? o : null; } catch (e) { return null; } }
+function fecha(ts) { return new Date(ts).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+
+/* ───────── Cifrado ───────── */
+var te = new TextEncoder(), td = new TextDecoder();
+function hex(u8) { var s = ''; for (var i = 0; i < u8.length; i++) s += u8[i].toString(16).padStart(2, '0'); return s; }
+function b64(u8) { var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
+function unb64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+async function pbkdf(secreto, sal, vueltas, bits) {
+  var k = await crypto.subtle.importKey('raw', te.encode(secreto), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te.encode(sal), iterations: vueltas }, k, bits));
+}
+function aes(raw) { return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']); }
+async function cifrar(clave, obj) {
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, clave, te.encode(JSON.stringify(obj))));
+  var out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12);
+  return b64(out);
+}
+async function descifrar(clave, txt) {
+  var u = unb64(txt);
+  var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, clave, u.slice(12));
+  return JSON.parse(td.decode(pt));
+}
+// Un sobre sin abrir se guarda con la llave de la página. Al abrirlo, el dispositivo lo vuelve a cerrar con una llave propia.
+var kPagina;
+function clavePagina() {
+  if (!kPagina) kPagina = crypto.subtle.digest('SHA-256', te.encode('amigo-invisible|sobre-cerrado|v2|' + FB.projectId)).then(function (d) { return aes(new Uint8Array(d)); });
+  return kPagina;
+}
+async function llaveAdmin(usuario, pass) {
+  var bits = await pbkdf(pass, 'amigo-invisible|admin|v1|' + usuario, 310000, 512);
+  var huella = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', bits.slice(32, 64))));
+  return { clave: await aes(bits.slice(0, 32)), huella: huella };
+}
+function azar(n) { // entero uniforme en [0, n)
+  var lim = Math.floor(0x100000000 / n) * n, a = new Uint32Array(1);
+  do { crypto.getRandomValues(a); } while (a[0] >= lim);
+  return a[0] % n;
+}
+function barajar(arr) { for (var i = arr.length - 1; i > 0; i--) { var j = azar(i + 1), t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
+
+/* ───────── Firebase (Firestore por REST) ───────── */
+function fallo(tipo, detalle) { var e = new Error(detalle); e.tipo = tipo; return e; }
+async function pedir(cola, opciones) {
+  var r;
+  try { r = await fetch(DOC + '?key=' + FB.apiKey + (cola || ''), opciones || { cache: 'no-store' }); }
+  catch (e) { throw fallo('red', String((e && e.message) || e)); }
+  if (r.status === 403) throw fallo('reglas', 'Firebase 403 (permiso denegado)');
+  if (!r.ok && r.status !== 404) throw fallo('servidor', 'Firebase ' + r.status);
+  return r;
+}
+async function leer() {
+  var r = await pedir();
+  if (r.status === 404) return { admin: null, publico: null, sobres: {}, abiertos: {} };
+  var f = (await r.json()).fields || {}, sobres = {}, abiertos = {}, k;
+  var fs = (f.sobres && f.sobres.mapValue && f.sobres.mapValue.fields) || {};
+  for (k in fs) sobres[k] = fs[k].stringValue || '';
+  var fa = (f.abiertos && f.abiertos.mapValue && f.abiertos.mapValue.fields) || {};
+  for (k in fa) abiertos[k] = Number(fa[k].integerValue || fa[k].doubleValue || 0);
+  var publico = null;
+  try { publico = JSON.parse(f.publico.stringValue); if (!publico || !Array.isArray(publico.personas)) publico = null; } catch (e) {}
+  return { admin: (f.admin && f.admin.stringValue) || null, publico: publico, sobres: sobres, abiertos: abiertos };
+}
+async function escribir(mascara, fields) {
+  var q = '&' + mascara.map(function (m) { return 'updateMask.fieldPaths=' + encodeURIComponent(m); }).join('&');
+  var r = await pedir(q, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: fields }) });
+  if (!r.ok) throw fallo('servidor', 'Firebase ' + r.status);
+}
+
+/* ───────── Piezas comunes ───────── */
+function copo() {
+  var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 32 32'); s.setAttribute('aria-hidden', 'true');
+  var d = '';
+  for (var i = 0; i < 6; i++) {
+    var a = i * Math.PI / 3, c = Math.cos(a), n = Math.sin(a);
+    var x = 16 + 12 * c, y = 16 + 12 * n, bx = 16 + 8 * c, by = 16 + 8 * n;
+    d += 'M16 16L' + x.toFixed(1) + ' ' + y.toFixed(1);
+    d += 'M' + bx.toFixed(1) + ' ' + by.toFixed(1) + 'L' + (bx + 3.4 * Math.cos(a + 1)).toFixed(1) + ' ' + (by + 3.4 * Math.sin(a + 1)).toFixed(1);
+    d += 'M' + bx.toFixed(1) + ' ' + by.toFixed(1) + 'L' + (bx + 3.4 * Math.cos(a - 1)).toFixed(1) + ' ' + (by + 3.4 * Math.sin(a - 1)).toFixed(1);
+  }
+  var p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); s.appendChild(p);
+  return s;
+}
+function sobre() { return h('div', { class: 'sobre' }, h('div', { class: 'solapa' }), h('div', { class: 'lacre' }, copo())); }
+function pieAdmin() {
+  return h('div', { class: 'pie' }, h('button', { type: 'button', onclick: vistaLogin }, 'Acceso del organizador'));
+}
+function cargando(txt) {
+  pintar(false, h('div', { class: 'escena', style: 'margin-top: 18vh' }, h('div', { class: 'girando' }), h('p', { class: 'entrada' }, txt)));
+}
+
+/* ───────── Participante ───────── */
+var atrasFijo = false;
+function bloquearAtras() {
+  if (atrasFijo) return; atrasFijo = true;
+  try {
+    history.replaceState({ fijo: 1 }, '', location.pathname + location.search);
+    history.pushState({ fijo: 2 }, '', location.pathname + location.search);
+    window.addEventListener('popstate', function () { if (leeBloqueo()) history.pushState({ fijo: 2 }, '', location.pathname + location.search); });
+  } catch (e) {}
+}
+function quitarHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+function campoSobre(id, valor) { var f = {}; f[id] = { stringValue: valor }; return { mapValue: { fields: f } }; }
+function campoAbierto(id) { var f = {}; f[id] = { integerValue: String(Date.now()) }; return { mapValue: { fields: f } }; }
+
+async function inicio(mensaje) {
+  cargando('Preparando los sobres…');
+  var doc;
+  try { doc = await leer(); } catch (e) { return vistaFallo(function () { inicio(mensaje); }, e); }
+  var b = leeBloqueo();
+  if (b) {
+    try { return await resolverBloqueo(doc, b); }
+    catch (e) { return vistaFallo(function () { inicio(); }, e); }
+  }
+  vistaLista(doc, mensaje);
+}
+
+// Este dispositivo ya abrió un sobre: siempre se le enseña el suyo, nunca la lista.
+async function resolverBloqueo(doc, b) {
+  var pub = doc.publico, persona = pub && pub.personas.filter(function (x) { return x.id === b.id; })[0];
+  if (!persona) { guardaBloqueo(null); return vistaLista(doc, 'Tu sobre ya no existe. Si sigues en el sorteo, vuelve a buscar tu nombre.'); }
+  var v = doc.sobres[b.id];
+  if (!pub.hecho || !v) return vistaFija(pub, persona, 'El sorteo se está repitiendo', 'El organizador ha hecho cambios. En cuanto vuelva a sortear, aquí aparecerá tu nuevo amigo invisible.', true);
+  var k = await aes(unb64(b.k));
+  if (v[0] === '1') {
+    var datos;
+    try { datos = await descifrar(k, v.slice(1)); }
+    catch (e) { return vistaFija(pub, persona, 'Tu sobre se abrió desde otro dispositivo', 'Alguien ha abierto el sobre de ' + persona.n + ' en otro móvil u ordenador. Avisa al organizador para que lo revise.', false); }
+    return vistaCarta(pub, datos);
+  }
+  if (pub.ronda !== b.ronda) { // sorteo repetido: el sobre nuevo sigue siendo de este dispositivo
+    var nuevos = await descifrar(await clavePagina(), v.slice(1));
+    await escribir(['sobres.' + b.id, 'abiertos.' + b.id], { sobres: campoSobre(b.id, '1' + await cifrar(k, nuevos)), abiertos: campoAbierto(b.id) });
+    guardaBloqueo({ id: b.id, k: b.k, ronda: pub.ronda });
+    return vistaCarta(pub, nuevos, 'El sorteo se ha repetido. Este es tu nuevo amigo invisible.');
+  }
+  guardaBloqueo(null);
+  vistaLista(doc, 'El organizador ha liberado tu sobre. Busca tu nombre para abrirlo de nuevo.');
+}
+
+var REGLA = 'match /amigoInvisible/{doc} {\n  allow read, write: if true;\n}';
+function explicaFallo(e) {
+  if (e && e.tipo === 'reglas') return { ceja: 'Firebase no da permiso', titulo: 'La base de datos está cerrada para esta web', regla: true,
+    texto: 'Firebase responde, pero sus reglas de seguridad no dejan leer ni guardar los datos del amigo invisible. Lo arregla el organizador en la consola de Firebase: Firestore Database, pestaña Reglas.' };
+  if (e && e.tipo === 'red') return { ceja: 'Sin conexión con Firebase', titulo: 'Desde aquí no se puede llegar a la base de datos',
+    texto: 'Si estás viendo la página en una vista previa o abierta como archivo, las conexiones externas están bloqueadas: súbela a tu hosting y ábrela desde su dirección https. Si ya estás en la dirección publicada, revisa tu conexión a internet o desactiva el bloqueador de anuncios.' };
+  return { ceja: 'Firebase no responde', titulo: 'No hemos podido llegar a los sobres', texto: 'La base de datos ha devuelto un error. Vuelve a intentarlo en un momento.' };
+}
+function vistaFallo(reintentar, e) {
+  var x = explicaFallo(e);
+  pintar(false,
+    h('header', { class: 'cabecera' }, h('p', { class: 'ceja' }, x.ceja), h('h1', null, x.titulo), h('p', { class: 'entrada' }, x.texto)),
+    x.regla ? h('section', { class: 'papel' }, h('p', { class: 'ceja' }, 'Regla que hay que añadir'),
+      h('pre', { class: 'regla' }, REGLA),
+      h('p', { class: 'suave' }, 'Va dentro del bloque match /databases/{database}/documents, junto a las reglas que ya tengas, sin borrar ninguna. Después pulsa Publicar.'),
+      h('div', { class: 'fila' }, h('button', { class: 'btn linea mini', type: 'button', onclick: function () { copiar(REGLA, 'Regla copiada'); } }, 'Copiar regla'))) : null,
+    h('div', { class: 'fila' }, h('button', { class: 'btn rojo', type: 'button', onclick: reintentar }, 'Reintentar')),
+    h('p', { style: 'font-size:12px; color:var(--frost)' }, 'Detalle técnico: ' + ((e && e.message) || 'desconocido')),
+    pieAdmin());
+}
+
+function vistaLista(doc, mensaje) {
+  var pub = doc.publico, personas = (pub && pub.personas) || [], hecho = !!(pub && pub.hecho);
+  var pendientes = personas.filter(function (x) { return (doc.sobres[x.id] || '')[0] !== '1'; }).length;
+  var texto = !personas.length ? 'El organizador todavía está apuntando a la familia. Vuelve dentro de un rato.'
+    : !hecho ? 'Ya estamos todos apuntados, pero el sorteo todavía no se ha hecho. Vuelve cuando el organizador avise.'
+    : pendientes ? 'Busca tu nombre y abre tu sobre. Solo puedes abrir el tuyo, y una vez abierto no hay vuelta atrás.'
+    : 'Todos los sobres están abiertos. Si ya abriste el tuyo, entra desde el mismo dispositivo para volver a verlo.';
+  pintar(false,
+    h('header', { class: 'cabecera' },
+      h('p', { class: 'ceja' }, 'Navidad 2026 · En familia'),
+      h('h1', null, (pub && pub.e && pub.e.nombre) || 'Amigo invisible'),
+      h('p', { class: 'entrada' }, texto)),
+    mensaje ? h('div', { class: 'aviso noche' }, mensaje) : null,
+    personas.length ? h('section', { class: 'papel' },
+      h('div', { class: 'barra' }, h('p', { class: 'ceja' }, '¿Quién eres?'),
+        h('span', { class: 'pastilla ' + (hecho ? 'ok' : 'oro') }, hecho ? pendientes + ' sin abrir' : 'Sorteo pendiente')),
+      h('div', { class: 'nombres' }, personas.map(function (x) {
+        var abierto = (doc.sobres[x.id] || '')[0] === '1';
+        return h('button', { class: 'tarjeta', type: 'button', disabled: !hecho || abierto || !doc.sobres[x.id],
+          onclick: function () { vistaPuerta(pub, x); } },
+          h('span', { class: 'sello' + (abierto ? ' roto' : '') }),
+          h('span', { class: 'tn' }, x.n),
+          h('span', { class: 'te' }, !hecho ? 'Esperando' : abierto ? 'Ya abierto' : 'Abrir sobre'));
+      }))) : null,
+    h('div', { class: 'fila', style: 'justify-content:center' }, h('button', { class: 'btn claro mini', type: 'button', onclick: function () { inicio(); } }, 'Actualizar')),
+    pieAdmin());
+}
+
+// Antes de abrir: última oportunidad de echarse atrás.
+function vistaPuerta(pub, persona) {
+  var s = sobre(), abrir, no;
+  abrir = h('button', { class: 'btn rojo', type: 'button', onclick: async function () {
+    abrir.disabled = true; no.disabled = true; abrir.textContent = 'Abriendo…';
+    try {
+      var doc = await leer(), v = doc.sobres[persona.id];
+      if (!doc.publico || !doc.publico.hecho || !v) return vistaLista(doc, 'El sorteo ha cambiado mientras tanto. Vuelve a intentarlo en un momento.');
+      if (v[0] === '1') return vistaLista(doc, 'El sobre de ' + persona.n + ' ya se ha abierto en otro dispositivo. Si eres tú y no lo has abierto, avisa al organizador.');
+      var datos = await descifrar(await clavePagina(), v.slice(1));
+      var raw = crypto.getRandomValues(new Uint8Array(32)), k = await aes(raw);
+      // El sobre se vuelve a cerrar con una llave que solo guarda este dispositivo.
+      await escribir(['sobres.' + persona.id, 'abiertos.' + persona.id], { sobres: campoSobre(persona.id, '1' + await cifrar(k, datos)), abiertos: campoAbierto(persona.id) });
+      guardaBloqueo({ id: persona.id, k: b64(raw), ronda: doc.publico.ronda });
+      s.classList.add('abierto');
+      var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(function () { vistaCarta(doc.publico, datos); }, quieto ? 0 : 850);
+    } catch (e) {
+      abrir.disabled = false; no.disabled = false; abrir.textContent = 'Soy ' + persona.n + ', abrir mi sobre';
+      tostada('No se ha podido abrir. Revisa tu conexión.');
+    }
+  } }, 'Soy ' + persona.n + ', abrir mi sobre');
+  no = h('button', { class: 'btn claro', type: 'button', onclick: function () { inicio(); } }, 'No soy ' + persona.n);
+  pintar(false,
+    h('header', { class: 'cabecera centro' }, h('p', { class: 'ceja' }, (pub.e && pub.e.nombre) || 'Amigo invisible'), h('p', { class: 'entrada' }, 'Este sobre es para')),
+    h('div', { class: 'escena' }, h('div', { class: 'destinatario' }, persona.n), s),
+    h('div', { class: 'aviso noche' }, 'Ábrelo solo si eres ' + persona.n + '. Al abrirlo, este dispositivo queda unido a este sobre: no podrás volver atrás ni abrir el de otra persona, y nadie más podrá abrir el tuyo.'),
+    h('div', { class: 'fila', style: 'justify-content:center' }, abrir, no));
+}
+
+function vistaCarta(pub, d, avisoExtra) {
+  bloquearAtras();
+  var e = pub.e || {};
+  pintar(false,
+    h('header', { class: 'cabecera centro' }, h('p', { class: 'ceja' }, e.nombre || 'Amigo invisible'), h('h1', null, 'Guarda el secreto')),
+    avisoExtra ? h('div', { class: 'aviso noche' }, avisoExtra) : null,
+    h('section', { class: 'papel carta' },
+      h('p', { class: 'ceja' }, 'Para ' + d.n),
+      h('p', null, 'Tu amigo invisible es'),
+      h('div', { class: 'nombre' }, d.a),
+      e.nota ? h('p', { class: 'nota' }, e.nota) : null,
+      (e.presupuesto || e.fecha) ? h('div', { class: 'datos' },
+        e.presupuesto ? h('div', null, h('span', { class: 'dt' }, 'Presupuesto'), h('span', { class: 'dd' }, e.presupuesto)) : null,
+        e.fecha ? h('div', null, h('span', { class: 'dt' }, 'Entrega de regalos'), h('span', { class: 'dd' }, e.fecha)) : null) : null),
+    h('p', { class: 'entrada', style: 'text-align:center; align-self:center; font-size:14px; color:var(--frost)' },
+      'Este dispositivo recuerda tu sobre. Cada vez que entres en la web verás este nombre, y nadie más puede verlo.'),
+    pieAdmin());
+}
+
+function vistaFija(pub, persona, titulo, texto, reintento) {
+  bloquearAtras();
+  pintar(false,
+    h('header', { class: 'cabecera centro' }, h('p', { class: 'ceja' }, (pub.e && pub.e.nombre) || 'Amigo invisible'), h('h1', null, 'Hola, ' + persona.n)),
+    h('section', { class: 'papel carta' },
+      h('h2', null, titulo), h('p', { class: 'suave' }, texto),
+      reintento ? h('button', { class: 'btn verde', type: 'button', onclick: function () { inicio(); } }, 'Comprobar de nuevo') : null),
+    pieAdmin());
+}
+
+/* ───────── Organizador ───────── */
+var adm = null;
+function estadoVacio() { return { v: 2, evento: { nombre: 'Amigo invisible · Navidad 2026', presupuesto: '', fecha: '', nota: '' }, participantes: [], asign: null, sorteadoEn: null, ronda: 0 }; }
+
+function vistaLogin(mensaje) {
+  var u = h('input', { id: 'usuario', type: 'text', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false' });
+  var p = h('input', { id: 'clave', type: 'password', autocomplete: 'current-password' });
+  var boton = h('button', { class: 'btn rojo', type: 'submit' }, 'Entrar');
+  var aviso = h('div', { class: 'aviso', hidden: !mensaje }, mensaje || '');
+  pintar(false,
+    h('header', { class: 'cabecera' }, h('p', { class: 'ceja' }, 'Zona privada'), h('h1', null, 'Organizador')),
+    h('form', { class: 'papel', onsubmit: async function (e) {
+      e.preventDefault();
+      boton.disabled = true; boton.textContent = 'Comprobando…'; aviso.hidden = true;
+      try {
+        var ll = await llaveAdmin(u.value.trim(), p.value);
+        if (ll.huella !== ADMIN_HUELLA) throw new Error('credenciales');
+        var doc = await leer(), estado = estadoVacio();
+        if (doc.admin) {
+          try { estado = await descifrar(ll.clave, doc.admin); }
+          catch (x) {
+            var ok = await dialogo('Los datos guardados están dañados', 'No se pueden leer con tu clave. Puedes empezar de cero: se perderán los participantes y el sorteo anteriores.', 'Empezar de cero');
+            if (!ok) throw new Error('cancelado');
+          }
+        }
+        estado.ronda = estado.ronda || 0;
+        adm = { clave: ll.clave, estado: estado, abiertos: doc.abiertos, sobres: doc.sobres, guardado: 'ok', verPares: false, exclDe: null };
+        vistaAdmin();
+      } catch (err) {
+        boton.disabled = false; boton.textContent = 'Entrar';
+        if (err.message === 'cancelado') return;
+        aviso.textContent = err.message === 'credenciales' ? 'Usuario o contraseña incorrectos.' : explicaFallo(err).titulo + '. ' + explicaFallo(err).texto + ' (' + err.message + ')';
+        aviso.hidden = false;
+      }
+    } },
+      aviso,
+      h('label', { for: 'usuario' }, 'Usuario', u),
+      h('label', { for: 'clave' }, 'Contraseña', p),
+      h('div', { class: 'fila' }, boton, h('button', { class: 'btn linea', type: 'button', onclick: function () { inicio(); } }, 'Volver'))));
+  u.focus();
+}
+
+var cola = Promise.resolve();
+// sobres: 'sortear' cierra sobres nuevos para todos; 'vaciar' los retira; sin valor no los toca.
+function guardar(opciones) {
+  opciones = opciones || {};
+  adm.guardado = 'guardando'; pintaEstado();
+  var foto = JSON.parse(JSON.stringify(adm.estado));
+  if (opciones.sobres) { adm.sobres = {}; adm.abiertos = {}; if (opciones.sobres === 'sortear') foto.participantes.forEach(function (x) { adm.sobres[x.id] = '0'; }); }
+  cola = cola.then(async function () {
+    try {
+      var nombres = {}; foto.participantes.forEach(function (x) { nombres[x.id] = x.nombre; });
+      var publico = { v: 2, e: foto.evento, hecho: !!foto.asign, ronda: foto.ronda, personas: foto.participantes.map(function (x) { return { id: x.id, n: x.nombre }; }) };
+      var mascara = ['admin', 'publico'], fields = { admin: { stringValue: await cifrar(adm.clave, foto) }, publico: { stringValue: JSON.stringify(publico) } };
+      if (opciones.sobres) {
+        var campos = {}, kp = await clavePagina();
+        if (opciones.sobres === 'sortear') for (var i = 0; i < foto.participantes.length; i++) {
+          var x = foto.participantes[i];
+          campos[x.id] = { stringValue: '0' + await cifrar(kp, { n: x.nombre, a: nombres[foto.asign[x.id]] }) };
+        }
+        mascara.push('sobres', 'abiertos');
+        fields.sobres = { mapValue: { fields: campos } }; fields.abiertos = { mapValue: { fields: {} } };
+      }
+      await escribir(mascara, fields);
+      adm.guardado = 'ok';
+    } catch (e) { console.error(e); adm.guardado = 'error'; adm.pendiente = opciones; }
+    pintaEstado();
+  });
+  return cola;
+}
+function pintaEstado() {
+  var el = document.getElementById('estado-guardado'); if (!el || !adm) return;
+  el.className = 'estado' + (adm.guardado === 'ok' ? '' : ' ' + adm.guardado);
+  el.replaceChildren(h('i'), adm.guardado === 'ok' ? 'Guardado en Firebase' : adm.guardado === 'guardando' ? 'Guardando…' : 'No se pudo guardar');
+  var r = document.getElementById('reintentar'); if (r) r.hidden = adm.guardado !== 'error';
+}
+
+function sortear(ps) {
+  var ids = ps.map(function (x) { return x.id; }), veto = {};
+  ps.forEach(function (x) { veto[x.id] = new Set(x.excl || []); });
+  // Primero quien menos opciones tiene; dentro de cada paso, candidatos al azar.
+  var orden = barajar(ids.slice()).sort(function (a, b) { return veto[b].size - veto[a].size; });
+  var libres = new Set(ids), res = {};
+  function paso(i) {
+    if (i === orden.length) return true;
+    var g = orden[i], cands = barajar(Array.from(libres).filter(function (r) { return r !== g && !veto[g].has(r); }));
+    for (var k = 0; k < cands.length; k++) {
+      libres.delete(cands[k]); res[g] = cands[k];
+      if (paso(i + 1)) return true;
+      libres.add(cands[k]);
+    }
+    return false;
+  }
+  return paso(0) ? res : null;
+}
+
+async function copiar(txt, okMsg) {
+  try { await navigator.clipboard.writeText(txt); tostada(okMsg); }
+  catch (e) {
+    var campo = h('input', { type: 'text', readonly: true, value: txt, id: 'copia-manual', 'aria-label': 'Texto para copiar', onfocus: function () { campo.select(); } });
+    dialogo('Copia este texto', 'Mantén pulsado sobre él y elige Copiar.', 'Hecho', { soloOk: true, extra: campo, clase: 'verde' });
+  }
+}
+
+async function anularSiHaySorteo(que) {
+  var s = adm.estado;
+  if (!s.asign) return true;
+  var ok = await dialogo('Esto anula el sorteo actual', que + ' Tendrás que repetir el sorteo y los nombres que ya se hayan visto dejarán de valer.', 'Anular y continuar');
+  if (ok) { s.asign = null; s.sorteadoEn = null; s.ronda++; }
+  return ok;
+}
+
+function vistaAdmin() {
+  var s = adm.estado, ps = s.participantes, nombres = {};
+  ps.forEach(function (x) { nombres[x.id] = x.nombre; });
+  var hecho = !!s.asign, web = location.origin + location.pathname;
+
+  /* Ajustes */
+  var fNombre = h('input', { id: 'ev-nombre', type: 'text', value: s.evento.nombre, maxlength: '60' });
+  var fPres = h('input', { id: 'ev-pres', type: 'text', value: s.evento.presupuesto, maxlength: '40', placeholder: 'Por ejemplo: 20 €' });
+  var fFecha = h('input', { id: 'ev-fecha', type: 'text', value: s.evento.fecha, maxlength: '60', placeholder: 'Por ejemplo: 24 de diciembre, en la cena' });
+  var fNota = h('input', { id: 'ev-nota', type: 'text', value: s.evento.nota, maxlength: '140', placeholder: 'Opcional' });
+  var ajustes = h('form', { class: 'papel', onsubmit: function (e) {
+    e.preventDefault();
+    s.evento = { nombre: fNombre.value.trim() || 'Amigo invisible', presupuesto: fPres.value.trim(), fecha: fFecha.value.trim(), nota: fNota.value.trim() };
+    guardar().then(function () { if (adm.guardado === 'ok') tostada('Datos guardados'); });
+  } },
+    h('p', { class: 'ceja' }, 'Lo que verá cada persona junto a su resultado'),
+    h('div', { class: 'rejilla' },
+      h('label', { for: 'ev-nombre' }, 'Nombre del evento', fNombre),
+      h('label', { for: 'ev-pres' }, 'Presupuesto', fPres),
+      h('label', { for: 'ev-fecha' }, 'Entrega de regalos', fFecha),
+      h('label', { for: 'ev-nota' }, 'Mensaje para todos', fNota)),
+    h('div', { class: 'fila' }, h('button', { class: 'btn verde', type: 'submit' }, 'Guardar datos')));
+
+  /* Participantes */
+  var fNuevo = h('input', { id: 'nuevo', type: 'text', maxlength: '30', placeholder: 'Nombre', autocomplete: 'off' });
+  var alta = h('form', { class: 'fila', onsubmit: async function (e) {
+    e.preventDefault();
+    var n = fNuevo.value.trim().replace(/\s+/g, ' ');
+    if (!n) return;
+    if (ps.some(function (x) { return x.nombre.toLowerCase() === n.toLowerCase(); })) { tostada('Ya hay alguien con ese nombre'); return; }
+    var habia = hecho;
+    if (!(await anularSiHaySorteo('Vas a añadir a ' + n + '.'))) return;
+    ps.push({ id: 'p' + hex(crypto.getRandomValues(new Uint8Array(5))), nombre: n, excl: [] });
+    guardar(habia ? { sobres: 'vaciar' } : null);
+    vistaAdmin();
+    var campo = document.getElementById('nuevo'); if (campo) campo.focus();
+  } }, h('label', { class: 'crece', for: 'nuevo' }, 'Añadir participante', fNuevo),
+    h('button', { class: 'btn verde', type: 'submit', style: 'align-self:flex-end' }, 'Añadir'));
+
+  var filas = ps.map(function (x) {
+    var abierto = hecho && (adm.sobres[x.id] || '')[0] === '1';
+    var pill = h('span', { class: 'pastilla' + (abierto ? ' ok' : '') },
+      !hecho ? 'Esperando sorteo' : abierto ? 'Abierto' + (adm.abiertos[x.id] ? ' · ' + fecha(adm.abiertos[x.id]) : '') : 'Sobre sin abrir');
+    var veto = (x.excl || []).map(function (id) { return nombres[id]; }).filter(Boolean);
+    return h('li', null,
+      h('div', { class: 'persona' }, h('span', { class: 'quien' }, x.nombre), pill),
+      h('div', { class: 'fila' },
+        h('button', { class: 'btn linea mini', type: 'button', 'aria-expanded': adm.exclDe === x.id ? 'true' : 'false', onclick: function () { adm.exclDe = adm.exclDe === x.id ? null : x.id; vistaAdmin(); } },
+          veto.length ? 'No regala a: ' + veto.join(', ') : 'Exclusiones'),
+        abierto ? h('button', { class: 'btn linea mini', type: 'button', onclick: async function () {
+          if (!(await dialogo('¿Liberar el sobre de ' + x.nombre + '?', 'Úsalo si ha cambiado de móvil o si alguien abrió su sobre por error. El sobre vuelve a estar cerrado y ' + x.nombre + ' podrá abrirlo de nuevo desde la lista. El dispositivo que lo abrió dejará de verlo.', 'Liberar sobre', { clase: 'verde' }))) return;
+          try {
+            await escribir(['sobres.' + x.id, 'abiertos.' + x.id], { sobres: campoSobre(x.id, '0' + await cifrar(await clavePagina(), { n: x.nombre, a: nombres[s.asign[x.id]] })), abiertos: { mapValue: { fields: {} } } });
+            adm.sobres[x.id] = '0'; delete adm.abiertos[x.id]; vistaAdmin(); tostada('Sobre de ' + x.nombre + ' liberado');
+          } catch (e) { tostada('No se pudo liberar. Revisa tu conexión.'); }
+        } }, 'Liberar sobre') : null,
+        h('button', { class: 'btn linea mini peligro', type: 'button', onclick: async function () {
+          var habia = hecho;
+          if (hecho) { if (!(await anularSiHaySorteo('Vas a quitar a ' + x.nombre + '.'))) return; }
+          else if (!(await dialogo('¿Quitar a ' + x.nombre + '?', 'Dejará de aparecer en la lista.', 'Quitar'))) return;
+          s.participantes = ps.filter(function (y) { return y !== x; });
+          s.participantes.forEach(function (y) { y.excl = (y.excl || []).filter(function (id) { return id !== x.id; }); });
+          guardar(habia ? { sobres: 'vaciar' } : null); vistaAdmin();
+        } }, 'Quitar')),
+      adm.exclDe === x.id ? h('div', { class: 'chips', role: 'group', 'aria-label': 'Personas a las que ' + x.nombre + ' no puede regalar' },
+        ps.length < 2 ? h('span', { class: 'suave' }, 'Añade más participantes primero.') : null,
+        ps.filter(function (y) { return y !== x; }).map(function (y) {
+          var on = (x.excl || []).indexOf(y.id) >= 0;
+          return h('button', { class: 'chip', type: 'button', 'aria-pressed': on ? 'true' : 'false', onclick: function () {
+            x.excl = on ? x.excl.filter(function (id) { return id !== y.id; }) : (x.excl || []).concat(y.id);
+            guardar(); vistaAdmin();
+          } }, y.nombre);
+        }),
+        h('p', { class: 'suave', style: 'flex-basis:100%' }, 'Marca a quién no puede regalar ' + x.nombre + ' (su pareja, por ejemplo). Se aplica en el próximo sorteo.')) : null);
+  });
+
+  var participantes = h('section', { class: 'papel' },
+    h('div', { class: 'barra' }, h('p', { class: 'ceja' }, 'Participantes · ' + ps.length),
+      h('button', { class: 'btn linea mini', type: 'button', onclick: async function () {
+        try { var d = await leer(); adm.abiertos = d.abiertos; adm.sobres = d.sobres; vistaAdmin(); tostada('Actualizado'); } catch (e) { tostada('Sin conexión'); }
+      } }, 'Actualizar estado')),
+    alta,
+    ps.length ? h('ul', { class: 'lista' }, filas) : h('p', { class: 'suave' }, 'Todavía no hay nadie. Añade a cada miembro de la familia: sus nombres aparecerán en la portada para que cada uno abra su sobre.'));
+
+  /* Sorteo */
+  async function hacerSorteo() {
+    if (hecho && !(await dialogo('¿Repetir el sorteo?', 'Los nombres que ya se hayan visto dejarán de valer y cada persona verá uno nuevo al entrar.', 'Repetir sorteo'))) return;
+    var r = sortear(ps);
+    if (!r) { dialogo('No hay combinación posible', 'Con las exclusiones marcadas no se puede repartir a todo el mundo. Quita alguna y vuelve a intentarlo.', 'Entendido', { soloOk: true, clase: 'verde' }); return; }
+    s.asign = r; s.sorteadoEn = Date.now(); s.ronda++; adm.verPares = false;
+    guardar({ sobres: 'sortear' }).then(function () { if (adm.guardado === 'ok') tostada('Sorteo hecho. Ya puedes avisar a la familia.'); });
+    vistaAdmin();
+  }
+  var invitacion = 'Ya está hecho el sorteo del amigo invisible. Entra, busca tu nombre y abre tu sobre (solo el tuyo): ' + web;
+  var sorteo = h('section', { class: 'papel' },
+    h('div', { class: 'barra' }, h('p', { class: 'ceja' }, 'Sorteo'),
+      h('span', { class: 'pastilla ' + (hecho ? 'ok' : 'oro') }, hecho ? 'Hecho · ' + fecha(s.sorteadoEn) : 'Pendiente')),
+    ps.length < 3 ? h('p', { class: 'suave' }, 'Hacen falta al menos 3 participantes para sortear.') :
+      h('p', { class: 'suave' }, hecho ? 'Comparte la web con la familia. Cada persona entra, toca su nombre y abre su sobre.' : 'Cuando estén todos, haz el sorteo. Nadie se regala a sí mismo y se respetan las exclusiones.'),
+    h('div', { class: 'fila' },
+      h('button', { class: 'btn ' + (hecho ? 'linea' : 'rojo'), type: 'button', disabled: ps.length < 3, onclick: hacerSorteo }, hecho ? 'Repetir sorteo' : 'Hacer el sorteo'),
+      hecho ? h('button', { class: 'btn linea', type: 'button', 'aria-expanded': adm.verPares ? 'true' : 'false', onclick: function () { adm.verPares = !adm.verPares; vistaAdmin(); } }, adm.verPares ? 'Ocultar resultados' : 'Ver resultados') : null),
+    hecho ? h('div', { class: 'fila' },
+      h('button', { class: 'btn verde mini', type: 'button', onclick: function () { copiar(web, 'Enlace de la web copiado'); } }, 'Copiar enlace de la web'),
+      h('a', { class: 'btn linea mini', href: 'https://wa.me/?text=' + encodeURIComponent(invitacion), target: '_blank', rel: 'noopener' }, 'Avisar por WhatsApp')) : null,
+    hecho && !adm.verPares ? h('p', { class: 'suave' }, 'Los resultados están ocultos para que no te destripes el tuyo sin querer.') : null,
+    hecho && adm.verPares ? h('div', { class: 'pares' }, ps.map(function (x) {
+      return [h('span', { class: 'de' }, x.nombre), h('span', { class: 'fl' }, 'regala a'), h('span', { class: 'a' }, nombres[s.asign[x.id]] || '—')];
+    })) : null);
+
+  /* Dispositivo y limpieza */
+  var extras = h('section', { class: 'papel' },
+    h('p', { class: 'ceja' }, 'Mantenimiento'),
+    h('div', { class: 'fila' },
+      leeBloqueo() ? h('button', { class: 'btn linea mini', type: 'button', onclick: async function () {
+        if (await dialogo('¿Desbloquear este dispositivo?', 'Dejará de estar unido a un sobre y volverá a ver la lista de nombres.', 'Desbloquear', { clase: 'verde' })) { guardaBloqueo(null); vistaAdmin(); tostada('Dispositivo desbloqueado'); }
+      } }, 'Desbloquear este dispositivo') : null,
+      h('button', { class: 'btn linea mini peligro', type: 'button', onclick: async function () {
+        if (!(await dialogo('¿Borrar todo?', 'Se eliminan los participantes y el sorteo. No se puede deshacer.', 'Borrar todo'))) return;
+        var ronda = (s.ronda || 0) + 1;
+        adm.estado = estadoVacio(); adm.estado.ronda = ronda; adm.verPares = false; adm.exclDe = null;
+        guardar({ sobres: 'vaciar' }); vistaAdmin();
+      } }, 'Borrar todo y empezar de cero')));
+
+  pintar(true,
+    h('header', { class: 'cabecera' },
+      h('p', { class: 'ceja' }, 'Panel del organizador'),
+      h('h1', null, s.evento.nombre),
+      h('div', { class: 'barra' },
+        h('div', { class: 'fila' }, h('span', { class: 'estado', id: 'estado-guardado' }),
+          h('button', { class: 'btn claro mini', id: 'reintentar', type: 'button', hidden: true, onclick: function () { guardar(adm.pendiente); } }, 'Reintentar')),
+        h('button', { class: 'btn claro mini', type: 'button', onclick: function () { adm = null; inicio(); } }, 'Cerrar sesión'))),
+    participantes, sorteo, ajustes, extras);
+  pintaEstado();
+}
+
+/* ───────── Arranque ───────── */
+function arrancar() {
+  var quiereAdmin = location.hash === '#admin';
+  if (location.hash) quitarHash();
+  if (!window.crypto || !crypto.subtle) {
+    pintar(false, h('header', { class: 'cabecera' }, h('h1', null, 'Esta página necesita una conexión segura'),
+      h('p', { class: 'entrada' }, 'Ábrela desde su dirección https y con un navegador actualizado.')));
+    return;
+  }
+  if (quiereAdmin) return vistaLogin();
+  inicio();
+}
+
+/* ───────── Nieve ───────── */
+(function () {
+  var cv = document.getElementById('nieve'), c = cv.getContext('2d'), copos = [], W, H, dpr;
+  var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function medir() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(90, W * H / 14000));
+    copos = []; for (var i = 0; i < n; i++) copos.push({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 2.2, v: .25 + Math.random() * .7, f: Math.random() * 6.28, a: .25 + Math.random() * .55 });
+  }
+  function cuadro(t) {
+    c.clearRect(0, 0, W, H); c.fillStyle = '#fff';
+    for (var i = 0; i < copos.length; i++) {
+      var k = copos[i];
+      if (!quieto) { k.y += k.v; k.x += Math.sin(t / 1400 + k.f) * .25; if (k.y > H + 4) { k.y = -4; k.x = Math.random() * W; } }
+      c.globalAlpha = k.a; c.beginPath(); c.arc(k.x, k.y, k.r, 0, 6.2832); c.fill();
+    }
+    if (!quieto && !document.hidden) requestAnimationFrame(cuadro);
+  }
+  medir(); cuadro(0);
+  window.addEventListener('resize', function () { medir(); if (quieto) cuadro(0); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && !quieto) requestAnimationFrame(cuadro); });
+})();
+
+window.addEventListener('hashchange', function () { if (!location.hash) return; if (adm) quitarHash(); else arrancar(); });
+arrancar();
+})();
+</script>
+</body>
+</html>
