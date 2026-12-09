@@ -94,6 +94,56 @@ function Productos() {
   );
 }
 
+function BrawlStars() {
+  const kGlyph = (
+    <svg viewBox="0 0 108 108" width="100%" height="100%" style={{ background: 'var(--kt-surface-2)', borderRadius: 'inherit' }}>
+      <path d="M40,34 L40,74 M43,56 L66,34 M50,51 L67,74" fill="none" stroke="#A855F7" strokeWidth="9" strokeLinecap="square" />
+    </svg>
+  );
+  const puntos = [
+    'Te dice qué pickear y qué banear en cada turno del draft',
+    'Counters, mejores compañeros y la build de cada brawler',
+    'Datos de partidas de Mítico o más, actualizados cada día',
+  ];
+  return (
+    <Section id="brawl-stars" style={{ paddingTop: 0 }}>
+      <Container>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 12, marginBottom: 28 }}>
+          <div>
+            <Eyebrow>Para jugadores</Eyebrow>
+            <h2 style={{ fontSize: 'var(--kt-fs-h2)', marginTop: 10 }}>KrypTon para Brawl Stars</h2>
+          </div>
+          <a className="kt-textlink" href="bstars/">Abrir en el navegador {Ic.arrow({ width: 16, height: 16 })}</a>
+        </div>
+        <div className="prod-grid">
+          <AppCard tone="violet" name="KrypTon Draft" glyph={kGlyph}
+            tagline="Asistente de draft para el competitivo de Brawl Stars"
+            description="Elige modo y mapa y te recomienda los mejores picks y bans en cada turno, con los counters del rival y las sinergias de tu equipo. En Android también funciona como burbuja flotante encima del juego."
+            badge={<Badge tone="violet">Gratis</Badge>}
+            meta={<ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {puntos.map((p) => <li key={p} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', color: 'var(--kt-text-muted)' }}><span style={{ color: 'var(--kt-violet)', flex: 'none', display: 'inline-flex' }}>{Ic.check({ width: 18, height: 18 })}</span>{p}</li>)}
+            </ul>}
+            cta={<>
+              <Button as="a" href="bstars/" variant="primary">Abrir el asistente {Ic.arrow()}</Button>
+              <Button as="a" href="bstars/KrypTon.apk" download="KrypTon.apk" variant="secondary">Descargar app Android</Button>
+            </>} />
+          <article className="kt-card" style={{ background: 'var(--kt-surface)', border: '1px solid var(--kt-line)', borderRadius: 'var(--kt-radius-lg)', padding: 26, display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <h3 style={{ fontSize: 'var(--kt-fs-h3)' }}>Instalar la app</h3>
+            <ol style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 10, color: 'var(--kt-text-muted)' }}>
+              <li>Abre esta página en el móvil y pulsa <b style={{ color: 'var(--kt-text)' }}>Descargar app Android</b>.</li>
+              <li>Abre el archivo descargado. Si Android lo pide, permite instalar apps desde tu navegador.</li>
+              <li>Abre KrypTon y toca la <b style={{ color: 'var(--kt-text)' }}>K</b> para activar la burbuja encima del juego.</li>
+            </ol>
+            <p style={{ fontFamily: 'var(--kt-mono)', fontSize: 12, color: 'var(--kt-text-muted)' }}>APK · versión 1.2 · 124 KB · Android 8 o superior</p>
+            <hr className="kt-rule" style={{ margin: '2px 0' }} />
+            <p style={{ fontSize: 'var(--kt-fs-small)', color: 'var(--kt-text-muted)', marginTop: 'auto' }}>Proyecto de fans, gratuito y no oficial. Este material no es oficial y no está respaldado por Supercell. Para obtener más información, consulte la <a className="kt-textlink" href="https://supercell.com/en/fan-content-policy/es/" target="_blank" rel="noopener" style={{ display: 'inline' }}>Política de contenidos de fans</a>.</p>
+          </article>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
 function Webs() {
   const sites = [
     { id: 'shot-zokko', img: '../../assets/web-zokko.png', url: 'https://zokkostreetwear.com', dom: 'zokkostreetwear.com', name: 'Zokko Streetwear', kind: 'Tienda online', desc: 'Tienda de ropa urbana para hombre: chaquetas, sudaderas y ediciones limitadas. Estética de calle, catálogo por categorías y compra online.' },
@@ -176,6 +226,7 @@ function App() {
       <main>
         <Hero />
         <Productos />
+        <BrawlStars />
         <Webs />
         {window.KtClosingCta({ heading: '¿Tienes una idea? Vamos a construirla', body: 'Estoy abierto a escuchar propuestas de todo tipo. Si tienes una idea para una app, hablemos y veamos cómo desarrollarla juntos.' })}
         <Maker />
