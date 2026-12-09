@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="bar">
   <button class="logo" id="homeBtn" aria-label="KrypTon · ir al inicio"><span class="kt"><span class="k">K</span>rypTon</span><small>Draft Mítico</small></button>
   <span class="mtag" id="mtag" hidden></span>
-  <nav class="nav"><button class="custom" id="ctrBtn">Counters</button><button class="custom" id="bldBtn">Brawlers</button><button class="custom" id="mineBtn">Mis brawlers</button><a class="custom" href="personalizar.html">Personalizar</a></nav><button class="rst" id="reset">Reiniciar</button>
+  <nav class="nav"><button class="custom" id="metaBtn">Meta</button><button class="custom" id="ctrBtn">Counters</button><button class="custom" id="bldBtn">Brawlers</button><button class="custom" id="mineBtn">Mis brawlers</button><a class="custom" href="personalizar.html">Personalizar</a></nav><button class="rst" id="reset">Reiniciar</button>
 </div>
 
 <style>
@@ -80,6 +80,43 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mp .tp span{padding:1px 7px;border-radius:999px;background:var(--bg2)}
 @media(max-width:560px){.maps{grid-template-columns:1fr}}
 .big{min-height:64px;border:0;border-radius:16px;font:400 22px "Lilita One",sans-serif;color:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}
+@media(min-width:821px){.hub .tile.big{grid-row:span 3}}
+.tile.wide{grid-column:span 2}
+@media(max-width:480px){.tile.wide{grid-column:auto}}
+.tile .mtop{color:var(--ink);opacity:.85}
+.tile .mtop:empty{display:none}
+.msub{margin:-4px 0 12px;color:var(--mut);font-size:14px}
+.mchips{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 100%}
+.mchips .chip svg{width:16px;height:16px;vertical-align:-3px;margin-right:5px}
+.mlist{display:flex;flex-direction:column;gap:18px}
+.mgrp[hidden]{display:none}
+.mgh{display:flex;align-items:center;gap:10px;margin:0 2px 8px}
+.mgh .stars{--sz:20px}
+.mgh b{font:400 20px "Lilita One",sans-serif;color:var(--gc,var(--ink))}
+.mgh small{margin-left:auto;font:800 12px Nunito,sans-serif;color:var(--mut)}
+.mrows{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:8px}
+.mrow{display:grid;grid-template-columns:34px 46px 1fr auto;align-items:center;gap:4px 10px;min-height:62px;padding:8px 12px 8px 8px;border-radius:16px;border:1px solid var(--line);border-left:3px solid var(--gc,var(--line));background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+.mrow:hover,.mrow:focus-visible{border-color:var(--brand);transform:translateY(-1px)}
+.mrow[hidden]{display:none}
+.mrk{font:400 17px "Lilita One",sans-serif;color:var(--mut);text-align:center}
+.mrow .av,.mrow img,.mrow svg.av{width:46px;height:46px}
+.mnm{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mnm b{font:400 17px "Lilita One",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mnm small{font:700 12px Nunito,sans-serif;color:var(--mut)}
+.mnm .mw{color:#ffb020}
+.mst{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.mst small{font:800 11.5px Nunito,sans-serif;color:var(--mut);white-space:nowrap}
+.stars{--sz:17px;--v:0;display:inline-block;flex:none;width:calc(var(--sz)*5);height:var(--sz);background:linear-gradient(90deg,#ffcc00 calc(var(--v)*20%),rgba(255,255,255,.16) 0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 1.5 3.2 6.9 7.3.8-5.5 5 1.5 7.3L12 17.8l-6.5 3.7L7 14.2l-5.5-5 7.3-.8z'/%3E%3C/svg%3E") 0 0/var(--sz) var(--sz) repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 1.5 3.2 6.9 7.3.8-5.5 5 1.5 7.3L12 17.8l-6.5 3.7L7 14.2l-5.5-5 7.3-.8z'/%3E%3C/svg%3E") 0 0/var(--sz) var(--sz) repeat-x}
+.mhow{margin-top:18px;color:var(--mut);font-size:13px;line-height:1.5}
+.mempty{color:var(--mut);font-size:14px}
+.cmp .mrows{grid-template-columns:1fr;gap:6px}
+.cmp .mrow{min-height:50px;grid-template-columns:26px 38px 1fr auto;padding:6px 10px 6px 6px;border-radius:12px}
+.cmp .mrow .av,.cmp .mrow img,.cmp .mrow svg.av{width:38px;height:38px}
+.cmp .mnm b{font-size:15px}
+.cmp .stars{--sz:14px}
+.cmp .mgh b{font-size:16px}
+.cmp .mhow,.cmp .msub{font-size:12px}
+.cmp .mchips .chip{min-height:32px;padding:4px 9px;font-size:12px}
 .getapp{max-width:1040px;margin:28px auto 0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 18px;padding:18px 22px;border-radius:22px;border:1px solid color-mix(in srgb,var(--brand) 40%,var(--line));background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--brand) 22%,transparent),transparent 60%),var(--card);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .gaI{grid-row:span 2;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--brand) 24%,transparent);color:#d8b4fe}
 .gaI svg{width:28px;height:28px}
@@ -116,6 +153,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="hero"><h1 class="brand"><span class="k">K</span>rypTon</h1><p class="tagl">Draft competitivo de Brawl Stars · Mítico</p></div>
   <div class="hub">
     <button class="tile big" data-go="draft" style="--i:0"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b id="drLbl">Empezar draft</b><small>Elige modo y mapa, banea y pickea con recomendaciones en cada turno.</small><span class="arr">→</span></button>
+    <button class="tile wide" data-go="metaBtn" style="--i:1;--tc:#ffb020"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21v-7h5v7zm6.5 0V4h5v17zM16 21v-10h5v10z"/></svg><b>Meta</b><small>Todos los brawlers del mejor al peor, con estrellas según el meta actual de Mítico+.</small><small class="mtop" id="metaTop"></small><span class="arr">→</span></button>
     <button class="tile" data-go="ctrBtn" style="--i:1;--tc:#ff4b5c"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg><b>Counters</b><small>A quién evitar y a quién ganas con cada brawler.</small><span class="arr">→</span></button>
     <button class="tile" data-go="bldBtn" style="--i:2;--tc:#2fd07a"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><b>Brawlers</b><small>La mejor build de cada uno y sus estadísticas.</small><span class="arr">→</span></button>
     <button class="tile" data-go="mineBtn" style="--i:3;--tc:#3d8bff"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.4 14.2-4.3-4.3 1.4-1.4 2.9 2.9 6-6 1.4 1.4z"/></svg><b>Mis brawlers</b><small>Marca los que tienes para filtrar los picks.</small><span class="arr">→</span></button>
@@ -328,6 +366,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:560px){.bd .br{grid-template-columns:1fr auto}.bd .br .bl{grid-column:1/-1}.bd .br .bw{grid-column:1/-1}}
 #g7 .cell.sel{border-color:var(--ok)!important;box-shadow:0 0 0 2px var(--ok) inset}
 </style>
+<section class="scr" id="s8">
+  <div class="ph"><h1 class="L">Meta</h1><span class="cnt" id="metaCnt"></span><button class="ghost" id="metaBack">← Volver</button></div>
+  <p class="msub" id="metaSub"></p>
+  <div class="filters"><div class="mchips" id="metaModes" role="group" aria-label="Modo"></div><input class="q" id="q8" type="search" placeholder="Buscar brawler…" autocomplete="off"></div>
+  <div class="mlist" id="mlist"></div>
+  <p class="nt mhow">⭐ Cómo se puntúa: winrate en partidas de competitivo Mítico I o más, ajustado por la muestra (con pocas partidas se acerca al 50 %, para que un brawler poco jugado no suba por suerte), más un pequeño extra si lo usa mucha gente. Cada media estrella equivale a 1 punto de winrate ajustado: 3 estrellas es un brawler normal (50 %), 5 estrellas está 4 puntos o más por encima. En cada modo solo cuentan los brawlers con 150 partidas o más en ese modo. Toca un brawler para ver su build.</p>
+</section>
 <section class="scr" id="s5">
   <div class="ph"><h1 class="L">Counters</h1><button class="ghost" id="ctrBack">← Volver</button></div>
   <p style="margin:-4px 0 12px;color:var(--mut);font-size:14px">En rojo, los 5 contra los que no deberías pelear; en verde, los 5 a los que más daño hace. El número son puntos de winrate por encima de lo esperado según el nivel de cada uno (competitivo, mínimo 300 partidas del enfrentamiento); en gris si no hay datos suficientes y es una estimación.</p>
@@ -1053,6 +1098,45 @@ $('q2').addEventListener('input',renderBans);$('q3').addEventListener('input',re
 let _drScr='s1';
 $('homeBtn').addEventListener('click',()=>{const cur=document.querySelector('.scr.on');if(cur&&/^s[1-4]$/.test(cur.id))_drScr=cur.id;
   $('drLbl').textContent=_drScr==='s1'?'Empezar draft':'Continuar draft';show('s0')});
+/* ===== Meta: brawlers del mejor al peor con estrellas (datos de competitivo Mítico+) ===== */
+const META_LV=[[5,'Lo mejor del meta','#ffcc00'],[4.5,'Muy fuertes','#ffb020'],[4,'Fuertes','#ff8a3d'],[3.5,'Buenos','#3ee0a6'],[3,'Normales','#4fc3ff'],[2.5,'Por debajo','#9aa6d6'],[2,'Flojos','#9aa6d6'],[1.5,'Muy flojos','#ff5a6e'],[1,'Evítalos','#ff5a6e']];
+let _metaMode='all',_metaFrom='s0',_metaBuilt=false;const _mRows=new Map(),_mGrp=new Map();
+const starsTxt=v=>String(v).replace('.',',')+' de 5 estrellas';
+function metaRank(mode){/* winrate ajustado por muestra + extra por uso */
+  const K=mode==='all'?3000:1500,src=[];
+  if(mode==='all'){for(const n of NAMES){const st=ST[n];if(st&&st[2])src.push([n,st[0],st[2],st[1]])}}
+  else{let tot=0;for(const n of NAMES){const m=MWD[n]?.[mode];if(m)tot+=m[1]}for(const n of NAMES){const m=MWD[n]?.[mode];if(m)src.push([n,m[0],m[1],tot?m[1]*600/tot:0])}}
+  const us=src.map(x=>x[3]).sort((a,b)=>a-b),med=us[us.length>>1]||1;
+  return src.map(([n,w,g,u])=>{const adj=(w*g+50*K)/(g+K),sc=adj+0.6*Math.log2(Math.max(u,.2)/med);return {n,w,g,u,sc,v:clamp(Math.round(sc-44)/2,1,5)}}).sort((a,b)=>b.sc-a.sc)}
+function buildMeta(){if(_metaBuilt)return;_metaBuilt=true;const L=$('mlist'),f=document.createDocumentFragment();
+  for(const [v,t,c] of [...META_LV,[0,'Sin datos suficientes','#9aa6d6']]){const g=document.createElement('section');g.className='mgrp';g.style.setProperty('--gc',c);
+    g.innerHTML=`<div class="mgh">${v?`<span class="stars" style="--v:${v};--sz:20px" role="img" aria-label="${starsTxt(v)}"></span>`:''}<b>${esc(t)}</b><small></small></div><div class="mrows"></div>`;_mGrp.set(v,g);f.appendChild(g)}
+  L.appendChild(f);
+  for(const n of NAMES){const r=document.createElement('button');r.type='button';r.className='mrow';r.dataset.n=n;
+    r.innerHTML=`<span class="mrk"></span>${av(n,46)}<span class="mnm"><b>${esc(displayName(n))}</b><small></small></span><span class="mst"><span class="stars" role="img"></span><small></small></span>`;_mRows.set(n,r)}
+  $('metaModes').innerHTML=`<button class="chip" data-mm="all" aria-pressed="true">General</button>`+Object.entries(MODES).map(([k,m])=>`<button class="chip" data-mm="${k}" style="--c:${m.c}" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true">${IC[k]}</svg>${esc(m.t)}</button>`).join('')}
+function renderMeta(){buildMeta();const rk=metaRank(_metaMode),q=$('q8').value.trim().toLowerCase(),seen=new Set(),cnt=new Map();
+  for(const g of _mGrp.values())g.lastElementChild.replaceChildren();
+  const put=(x,i)=>{const r=_mRows.get(x.n);if(!r)return;seen.add(x.n);const v=x?x.v:0,g=_mGrp.get(v);
+    r.querySelector('.mrk').textContent=v?'#'+(i+1):'–';
+    
+    r.querySelector('.mnm small').innerHTML=esc(CL[B[x.n].k][0])+(v?` · <span class="mw">${x.w.toFixed(1)} %</span>`:'');
+    const st=r.querySelector('.stars');st.style.setProperty('--v',v);st.setAttribute('aria-label',v?starsTxt(v):'Sin datos');st.hidden=!v;
+    r.querySelector('.mst small').textContent=v?fmtN(x.g)+' partidas':'menos de 150 partidas';
+    r.title=v?`${displayName(x.n)}: ${x.w.toFixed(1)} % de victorias en ${fmtN(x.g)} partidas · uso ${x.u.toFixed(1)} %`:'';
+    const ok=!q||x.n.toLowerCase().includes(q)||displayName(x.n).toLowerCase().includes(q);r.hidden=!ok;if(ok)cnt.set(v,(cnt.get(v)||0)+1);g.lastElementChild.appendChild(r)};
+  rk.forEach(put);NAMES.filter(n=>!seen.has(n)).sort((a,b)=>displayName(a).localeCompare(displayName(b),'es')).forEach(n=>put({n,v:0}));
+  for(const [v,g] of _mGrp){const c=cnt.get(v)||0;g.hidden=!c;g.querySelector('.mgh small').textContent=c+(c===1?' brawler':' brawlers')}
+  $('metaModes').querySelectorAll('[data-mm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mm===_metaMode));
+  const mt=_metaMode==='all'?'los 6 modos de competitivo':MODES[_metaMode].t;
+  $('metaCnt').textContent=_metaMode==='all'?'General':MODES[_metaMode].t;
+  $('metaSub').textContent=`Competitivo ${SRC.rank} · ${SRC.per} · ${fmtN(SRC.battles)} partidas (seemeta.com) · ranking de ${mt}.`}
+$('metaBtn').addEventListener('click',()=>{const cur=document.querySelector('.scr.on');if(cur&&cur.id!=='s8')_metaFrom=cur.id;renderMeta();show('s8')});
+$('metaBack').addEventListener('click',()=>show(_metaFrom));
+$('q8').addEventListener('input',renderMeta);
+$('metaModes').addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(!b)return;_metaMode=b.dataset.mm;renderMeta()});
+$('mlist').addEventListener('click',e=>{const r=e.target.closest('.mrow');if(!r)return;_bldFrom='s8';renderBld();show('s7');showBuild(r.dataset.n)});
+{const t=metaRank('all').slice(0,3).map(x=>displayName(x.n));if(t.length)$('metaTop').textContent='Ahora arriba: '+t.join(', ')}
 $('shareKT').addEventListener('click',async()=>{const u='https://devkrypton.com/bstars/',t='Mira KrypTon, el asistente de draft para el competitivo de Brawl Stars: te dice qué pickear y qué banear en cada turno.',b=$('shareKT'),l=b.querySelector('span');
   if(document.documentElement.classList.contains('inapp')){location.href='/compartir';return}
   if(navigator.share){try{await navigator.share({title:'KrypTon',text:t,url:u})}catch(e){}return}
